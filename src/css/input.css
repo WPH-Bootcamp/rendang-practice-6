@@ -1,0 +1,33 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap");
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.button-primary {
+  @apply bg-red-500 hover:bg-red-400 disabled:bg-gray-300 cursor-pointer disabled:cursor-default;
+}
+
+.input-primary {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+
+@layer utilities {
+  .rotate-15 {
+    transform: rotate(15deg);
+  }
+}
+
+@theme {
+  --color-white: #ffffff;
+}
+
+@layer components {
+  .btn {
+    @apply button-primary;
+    color: var(--color-white);
+  }
+}
+body {
+  font-family: "Montserrat", sans-serif;
+}

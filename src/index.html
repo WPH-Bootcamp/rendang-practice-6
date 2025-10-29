@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tailwind class part 2</title>
+    <link rel="stylesheet" href="./css/output.css" />
+  </head>
+  <body class="dark:bg-gray-900">
+    <h1 class="text-red-500">hello worlds</h1>
+    <!-- pseudo class: hover, focus, active, disabled, checked -->
+    <button class="button-primary">submit</button>
+    <!-- tailwind form -->
+    <input type="text" class="input-primary" placeholder="Masukkan nama Anda" />
+    <div class="w-10 h-10 bg-red-500 rotate-15 dark:bg-blue-500"></div>
+    <!-- dark mode -->
+    <button id="theme-toggle" class="button-primary">toggle dark mode</button>
+    <!-- component -->
+    <button class="btn">submit here</button>
+    <!-- layout majalah -->
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div class="col-span-1 lg:col-span-2 bg-gray-200 p-4">Artikel Utama</div>
+      <div class="col-span-1 bg-gray-200 p-4">Sidebar Kiri</div>
+      <div class="col-span-1 bg-gray-200 p-4">Sidebar Kanan</div>
+      <div class="col-span-1 lg:col-span-2 bg-gray-200 p-4">
+        Artikel Tambahan
+      </div>
+    </div>
+    <!-- subgrid -->
+    <div class="grid grid-cols-3 gap-4">
+      <div class="bg-gray-200 p-4">Item 1</div>
+      <div class="bg-gray-200 p-4">Item 2</div>
+      <div class="col-span-2 grid grid-cols-subgrid gap-4">
+        <div class="bg-gray-200 p-4">Subitem 1</div>
+        <div class="bg-gray-200 p-4">Subitem 2</div>
+      </div>
+    </div>
+    <!-- flexbox untuk dynamic layout -->
+
+    <div class="flex flex-col md:flex-row gap-4">
+      <div class="flex-1 bg-gray-200 p-4">Kolom Kiri</div>
+      <div class="flex-1 bg-gray-200 p-4">Kolom Kanan</div>
+    </div>
+    <!-- import external asset -->
+    <div
+      class=""
+      style="background-image: url('https://google.com/blablabla')"
+    ></div>
+
+    <script>
+      // Cek preferensi yang tersimpan
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      } else if (localStorage.getItem("theme") === "light") {
+        document.documentElement.classList.remove("dark");
+      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.classList.add("dark");
+      }
+
+      // Toggle mode gelap dan simpan preferensi
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        if (document.documentElement.classList.contains("dark")) {
+          localStorage.setItem("theme", "dark");
+        } else {
+          localStorage.setItem("theme", "light");
+        }
+      });
+    </script>
+  </body>
+</html>
